@@ -98,7 +98,7 @@ def report_view(request, case_id):
         'findings': findings
     })
 
-VT_API_KEY = "92f6853a84fbe2d22e7c4a44f911ccd6adc84440c2f1885b0c5a568111b30f93"
+VT_API_KEY = "your_api_key"
 
 def get_vt_report(file_hash):
     url = f"https://www.virustotal.com/api/v3/files/{file_hash}"
