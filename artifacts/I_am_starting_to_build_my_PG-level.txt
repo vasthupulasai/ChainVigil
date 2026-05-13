@@ -1,0 +1,55 @@
+I am starting to build my PG-level cybersecurity project today and need step-by-step development guidance.
+
+Project Title: **Design and Development of a Supply Chain Incident Investigation Tool for Digital Forensic Analysis**
+
+Project Goal:
+Build a Django-based web application that assists digital forensic analysts in investigating software supply chain attacks. The tool will guide evidence collection, manage artifacts, reconstruct investigation timelines, record findings, and generate investigation reports. It will not perform automated detection or AI analysis; it is an investigation-support tool.
+
+Technology Stack:
+
+* Backend: Django
+* Database: PostgreSQL
+* Frontend: Django templates + Bootstrap
+* Authentication: Django default auth
+
+Incident Types Covered:
+
+* Malicious software dependency
+* Dependency confusion attack
+* CI/CD pipeline compromise
+* Compromised software update
+
+Core Modules to Build:
+
+1. Case Management
+2. Evidence Guidance
+3. Artifact Management
+4. Timeline Reconstruction
+5. Findings & Root Cause Analysis
+6. Report Generation
+
+Database Entities:
+
+* IncidentType
+* Case
+* EvidenceGuide
+* Artifact
+* TimelineEvent
+* Finding
+* Report
+* User (Django default)
+
+What I need from you:
+Guide me step-by-step from the beginning of development.
+
+Start with:
+
+1. Creating the Django project
+2. Setting up PostgreSQL
+3. Creating the app structure
+4. Implementing the database models
+5. Running migrations
+6. Building the first module (Case Management)
+
+Explain each step clearly and wait for me to complete it before moving to the next step.
+

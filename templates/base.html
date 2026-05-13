@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ChainVigil</title>
+
+    <style>
+
+/* 🔥 GLOBAL */
+* {
+    transition: all 0.2s ease-in-out;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #0b0f14;
+    color: #e6edf3;
+}
+
+/* 🔥 NAVBAR */
+.navbar {
+    position: fixed;  /* 🔥 IMPORTANT */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 18px 25px;
+    border-bottom: 1px solid #1f2937;
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 22px;
+    color: #22c55e;
+}
+
+/* 🔥 SIDEBAR FIXED */
+.sidebar {
+    position: fixed;
+    top: 80px;  /* 🔥 PUSH BELOW NAVBAR */
+    left: 0;
+    width: 220px;
+    height: calc(100% - 80px);
+    background: rgba(20, 25, 35, 0.95);
+    border-right: 1px solid #1f2937;
+    padding: 20px;
+}
+
+.sidebar h3 {
+    color: #9ca3af;
+}
+
+.sidebar a {
+    display: block;
+    color: #9ca3af;
+    padding: 10px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #111827;
+    color: #22c55e;
+}
+
+/* 🔥 CONTAINER FIX */
+.container {
+    margin-left: 240px;
+    margin-top: 100px; /* 🔥 PUSH BELOW NAVBAR */
+    padding: 25px;
+}
+
+/* 🔥 CARD */
+.card {
+    background: rgba(22, 27, 34, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid #1f2937;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(34,197,94,0.15);
+}
+
+/* 🔥 TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+th {
+    background: #111827;
+    color: #9ca3af;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #1f2937;
+}
+
+td {
+    white-space: nowrap;
+}
+
+tr:hover {
+    background: #111827;
+}
+
+/* 🔥 ACTION BUTTON WRAP */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* 🔥 BUTTONS */
+.btn {
+    background: #1f2937;
+    border: 1px solid #1f2937;
+    color: #e6edf3;
+    padding: 6px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn-green {
+    background: #22c55e;
+    color: black;
+}
+
+.btn-pdf {
+    background: #059669;
+}
+
+.btn:hover {
+    background: #22c55e;
+    color: black;
+    box-shadow: 0 0 10px rgba(34,197,94,0.4);
+}
+
+/* 🔥 BADGES */
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.critical { background: #ef4444; }
+.suspicious { background: #f59e0b; }
+.benign { background: #22c55e; }
+
+/* 🔥 FIX WHITE BLOCKS */
+ul li {
+    background: #111827 !important;
+    color: #e6edf3 !important;
+}
+
+/* 🔥 INPUTS */
+input, textarea, select {
+    background: #111827;
+    border: 1px solid #1f2937;
+    color: white;
+}
+
+.input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #1f2937;
+    background: #111827;
+    color: white;
+}
+
+/* 🔥 FOOTER */
+footer {
+    text-align: center;
+    padding: 10px;
+    color: #6b7280;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h1>🔐 ChainVigil</h1>
+    <small style="color:#94a3b8;">
+        Supply Chain Forensic Investigation System
+    </small>
+</div>
+
+<div class="sidebar">
+    <h3>Menu</h3>
+    <a href="/cases/">📂 Cases</a>
+</div>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    ChainVigil
+</footer>
+
+</body>
+</html>

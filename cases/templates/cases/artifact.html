@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>📦 Artifacts</h2>
+
+{% for a in artifacts %}
+
+<div class="card" style="margin-bottom:15px;">
+
+    <!-- HEADER -->
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">Artifact #{{ a.id }}</h3>
+
+        {% if a.vt_result and a.vt_result.data.attributes.last_analysis_stats.malicious > 0 %}
+            <span class="badge critical">Malicious</span>
+        {% else %}
+            <span class="badge benign">Clean</span>
+        {% endif %}
+    </div>
+
+    <br>
+
+    <!-- HASHES -->
+    <p><strong>MD5:</strong> {{ a.md5_hash }}</p>
+    <p><strong>SHA256:</strong> {{ a.sha256_hash }}</p>
+
+    <br>
+
+    <!-- VT -->
+    {% if a.vt_result %}
+        <p>
+            <strong>Malicious:</strong> {{ a.vt_result.data.attributes.last_analysis_stats.malicious }}<br>
+            <strong>Undetected:</strong> {{ a.vt_result.data.attributes.last_analysis_stats.undetected }}
+        </p>
+    {% else %}
+        <p style="color:#9ca3af;">No VirusTotal data</p>
+    {% endif %}
+
+    <br>
+
+    <!-- ACTION -->
+    <a class="btn btn-green" href="/cases/verify/{{ a.id }}/">
+        Verify Integrity
+    </a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

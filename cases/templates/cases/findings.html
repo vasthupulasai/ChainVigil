@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h2>🧾 Findings for {{ case.case_name }}</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Finding:</label><br>
+<textarea name="finding" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;"></textarea><br><br>
+
+<label>Root Cause:</label><br>
+<textarea name="root_cause" style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;"></textarea><br><br>
+
+<label>MITRE Technique:</label><br>
+<select name="mitre" style="width:100%; padding:8px; border-radius:6px;">
+    <option value="">Select</option>
+    {% for t in techniques %}
+        <option value="{{ t.id }}">
+            {{ t.technique_id }} - {{ t.name }}
+        </option>
+    {% endfor %}
+</select>
+<br><br>
+
+<button class="btn btn-green" type="submit">Save</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h3>📌 Previous Findings</h3>
+
+<ul style="list-style:none; padding:0;">
+
+{% for f in findings %}
+    <li class="card">
+        <strong>Finding:</strong> {{ f.finding_text }}<br>
+        <strong>Root Cause:</strong> {{ f.root_cause }}
+        <br>
+<strong>MITRE:</strong>
+{% if f.mitre_technique %}
+    {{ f.mitre_technique.technique_id }} - {{ f.mitre_technique.name }}
+{% else %}
+    Not mapped
+{% endif %}
+    </li>
+{% empty %}
+    <p>No findings added yet.</p>
+{% endfor %}
+
+</ul>
+
+<a class="btn" href="/cases/">⬅ Back to Cases</a>
+
+</div>
+
+{% endblock %}

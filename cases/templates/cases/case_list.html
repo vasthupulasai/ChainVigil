@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div>
+
+<h2>📂 Investigation Cases</h2>
+
+<a class="btn btn-green" href="/cases/create/">+ Create New Case</a>
+
+<br><br>
+
+<!-- 🔥 MINI STATS -->
+<div style="display:flex; gap:15px; margin-bottom:20px;">
+    <div class="card">📂 Total Cases: {{ cases|length }}</div>
+</div>
+
+<!-- 🔍 SEARCH + FILTER -->
+<div style="display:flex; gap:10px; margin-bottom:20px;">
+    <input class="input" type="text" placeholder="Search cases..." id="searchInput">
+
+    <select class="input" id="statusFilter" style="max-width:150px;">
+        <option value="">All</option>
+        <option value="open">Open</option>
+        <option value="closed">Closed</option>
+    </select>
+</div>
+
+{% for case in cases %}
+
+<div class="card case-card"
+     data-name="{{ case.case_name|lower }}"
+     data-status="{{ case.status|lower }}"
+     style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+
+    <!-- LEFT -->
+    <div>
+        <h3 style="margin:0;">{{ case.case_name }}</h3>
+
+        <p style="margin:2px 0; color:#6b7280;">Case ID: {{ case.id }}</p>
+
+        <p style="margin:5px 0; color:#9ca3af;">
+            {{ case.incident_type }} • {{ case.created_at }}
+        </p>
+
+        {% if case.status == "closed" %}
+            <span class="badge critical">Closed</span>
+        {% elif case.status == "open" %}
+            <span class="badge suspicious">Active</span>
+        {% else %}
+            <span class="badge benign">Open</span>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT -->
+    <div class="actions">
+
+        <a class="btn" href="/cases/evidence/{{ case.id }}/">Evidence</a>
+        <a class="btn" href="/cases/timeline/{{ case.id }}/">Timeline</a>
+        <a class="btn" href="/cases/findings/{{ case.id }}/">Findings</a>
+
+        <a class="btn btn-green" href="/cases/report/{{ case.id }}/">Report</a>
+
+        <a class="btn" href="/cases/upload-artifact/{{ case.id }}/">Artifact</a>
+        <a class="btn" href="/cases/dashboard/{{ case.id }}/">Dashboard</a>
+        <a class="btn" href="/cases/custody/{{ case.id }}/">Custody</a>
+        <a class="btn btn-pdf" href="/cases/report-pdf/{{ case.id }}/">PDF</a>
+        <a class="btn" href="/cases/mitre/{{ case.id }}/">MITRE</a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<!-- 🔥 EMPTY STATE -->
+<div class="card" style="text-align:center;">
+    <p>No cases found.</p>
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- 🔥 SCRIPT -->
+<script>
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const cases = document.querySelectorAll(".case-card");
+
+function filterCases() {
+    const search = searchInput.value.toLowerCase();
+    const status = statusFilter.value;
+
+    cases.forEach(card => {
+        const name = card.getAttribute("data-name");
+        const caseStatus = card.getAttribute("data-status");
+
+        const matchSearch = name.includes(search);
+        const matchStatus = status === "" || caseStatus === status;
+
+        if (matchSearch && matchStatus) {
+            card.style.display = "flex";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+searchInput.addEventListener("keyup", filterCases);
+statusFilter.addEventListener("change", filterCases);
+</script>
+
+{% endblock %}

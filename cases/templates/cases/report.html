@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <h1>🔐 ChainVigil Investigation Report</h1>
+    <p><strong>Generated:</strong> {% now "Y-m-d H:i" %}</p>
+</div>
+
+<div class="card">
+    <h2>📁 Case Details</h2>
+    <p><strong>Name:</strong> {{ case.case_name }}</p>
+    <p><strong>Incident Type:</strong> {{ case.incident_type }}</p>
+    <p><strong>Description:</strong> {{ case.description }}</p>
+</div>
+
+<div class="card">
+    <h2>📌 Evidence Guidance</h2>
+    <ul style="list-style:none; padding:0;">
+    {% for e in evidence %}
+        <li class="card">
+            <strong>{{ e.title }}</strong><br>
+            <span style="color:#555;">{{ e.description }}</span>
+        </li>
+    {% empty %}
+        <p>No evidence guidance available.</p>
+    {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>📊 Timeline Reconstruction</h2>
+    <ul style="list-style:none; padding:0;">
+    {% for t in timeline %}
+        <li class="card">
+            <strong>{{ t.timestamp }}</strong> - {{ t.title }}<br>
+            <span style="color:#555;">{{ t.description }}</span>
+        </li>
+    {% empty %}
+        <p>No timeline events recorded.</p>
+    {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>🧾 Findings & Root Cause</h2>
+    <ul style="list-style:none; padding:0;">
+    {% for f in findings %}
+        <li class="card">
+            <strong>Finding:</strong> {{ f.finding_text }}<br>
+            <strong>Root Cause:</strong> {{ f.root_cause }}
+        </li>
+    {% empty %}
+        <p>No findings documented.</p>
+    {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <a class="btn" href="/cases/">⬅ Back to Cases</a>
+</div>
+
+{% endblock %}

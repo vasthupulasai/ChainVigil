@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h2>📊 Timeline for {{ case.case_name }}</h2>
+
+<!-- MERMAID -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+<script>
+mermaid.initialize({ 
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: {
+        primaryColor: "#111827",
+        primaryTextColor: "#ffffff",   // ✅ FIX TEXT
+        primaryBorderColor: "#22c55e",
+        lineColor: "#22c55e",
+        textColor: "#ffffff",          // ✅ IMPORTANT
+        fontSize: "14px"
+    }
+});
+</script>
+
+<!-- 🔥 OPTIONAL STYLE (for borders + arrows polish) -->
+<style>
+.mermaid {
+    background: transparent;
+}
+
+/* Node box */
+.mermaid .node rect {
+    stroke: #22c55e !important;
+    stroke-width: 2px;
+    rx: 10px;
+    ry: 10px;
+}
+
+/* Arrows */
+.mermaid .edgePath path {
+    stroke: #22c55e !important;
+    stroke-width: 2px;
+}
+
+/* Arrow heads */
+.mermaid marker path {
+    fill: #22c55e !important;
+}
+</style>
+
+<!-- ATTACK FLOW -->
+<div class="card">
+    <h3>🧠 Attack Flow</h3>
+    <div class="mermaid">
+        {{ graph }}
+    </div>
+</div>
+
+<br>
+
+<!-- 🔥 TIMELINE EVENTS -->
+<div>
+
+{% for event in events %}
+
+<div class="card" style="margin-bottom:15px; border-left:4px solid #22c55e;">
+
+    <p style="margin:0; color:#9ca3af;">
+        {{ event.timestamp }}
+    </p>
+
+    <h3 style="margin:5px 0;">
+        {{ event.title }}
+    </h3>
+
+    <p style="margin:0; color:#cbd5f5;">
+        {{ event.description }}
+    </p>
+
+</div>
+
+{% empty %}
+
+<p style="color:#9ca3af;">No timeline events added.</p>
+
+{% endfor %}
+
+</div>
+
+<br>
+
+<a class="btn" href="/cases/">⬅ Back to Cases</a>
+
+</div>
+
+{% endblock %}

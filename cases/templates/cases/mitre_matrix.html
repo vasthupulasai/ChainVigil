@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h2 style="margin-bottom:10px;">
+🧠 MITRE ATT&CK Matrix
+</h2>
+
+<p style="color:#9ca3af;">
+Case: {{ case.case_name }}
+</p>
+
+<!-- 🔥 STYLE -->
+<style>
+.matrix {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.box {
+    padding: 15px;
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    min-height: 100px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+/* 🔥 HOVER EFFECT */
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(34,197,94,0.2);
+}
+
+/* 🔥 HIGHLIGHT */
+.highlight {
+    background: #22c55e;
+    color: black;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(34,197,94,0.5);
+}
+</style>
+
+<!-- 🔥 MATRIX -->
+<div class="matrix">
+
+<div class="box {% if 'T1195' in used_techniques %}highlight{% endif %}">
+<b>Initial Access</b><br>
+<span style="color:#9ca3af;">T1195</span>
+</div>
+
+<div class="box {% if 'T1059' in used_techniques %}highlight{% endif %}">
+<b>Execution</b><br>
+<span style="color:#9ca3af;">T1059</span>
+</div>
+
+<div class="box {% if 'T1547' in used_techniques %}highlight{% endif %}">
+<b>Persistence</b><br>
+<span style="color:#9ca3af;">T1547</span>
+</div>
+
+<div class="box {% if 'T1068' in used_techniques %}highlight{% endif %}">
+<b>Privilege Escalation</b><br>
+<span style="color:#9ca3af;">T1068</span>
+</div>
+
+<div class="box {% if 'T1027' in used_techniques %}highlight{% endif %}">
+<b>Defense Evasion</b><br>
+<span style="color:#9ca3af;">T1027</span>
+</div>
+
+<div class="box {% if 'T1071' in used_techniques %}highlight{% endif %}">
+<b>Command & Control</b><br>
+<span style="color:#9ca3af;">T1071</span>
+</div>
+
+</div>
+
+<br>
+
+<a class="btn" href="/cases/">⬅ Back</a>
+
+</div>
+
+{% endblock %}

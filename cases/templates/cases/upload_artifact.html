@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h2>📤 Upload Artifact</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- File Upload -->
+    <label>Select File:</label>
+    <input class="input" type="file" name="file">
+    <br><br>
+
+    <!-- OR Hash Input -->
+    <label>OR Enter Hash (MD5 / SHA256):</label>
+    <input class="input" type="text" name="hash_value" placeholder="Enter hash manually">
+    <br><br>
+
+    <button class="btn btn-green" type="submit">Upload</button>
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>{{ case.case_name }} Dashboard</h2>
+
+<div style="display:flex; gap:20px; margin-bottom:20px;">
+    <div class="card">Artifacts: {{ artifact_count }}</div>
+    <div class="card">Timeline: {{ timeline_count }}</div>
+    <div class="card">Findings: {{ findings_count }}</div>
+</div>
+
+<div class="card">
+    <h3>🧠 MITRE Mapping</h3>
+
+    <ul>
+    {% for f in findings %}
+        {% if f.mitre_technique %}
+        <li>
+            {{ f.mitre_technique.technique_id }} - {{ f.mitre_technique.name }}
+        </li>
+        {% endif %}
+    {% endfor %}
+    </ul>
+</div>
+
+
+<br>
+
+<a class="btn btn-green" href="/cases/evidence/{{ case.id }}/">Evidence</a>
+<a class="btn btn-green" href="/cases/timeline/{{ case.id }}/">Timeline</a>
+<a class="btn btn-green" href="/cases/findings/{{ case.id }}/">Findings</a>
+<a class="btn btn-green" href="/cases/report/{{ case.id }}/">Report</a>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h2>🔍 Integrity Check</h2>
+
+<br>
+
+<p><strong>Original Hash:</strong></p>
+<p style="color:#9ca3af;">{{ artifact.sha256_hash }}</p>
+
+<br>
+
+<p><strong>Current Hash:</strong></p>
+<p style="color:#9ca3af;">{{ new_hash }}</p>
+
+<br>
+
+{% if status == "HASH_ONLY" %}
+
+    <div class="card" style="border:1px solid #3b82f6;">
+        <h3 style="color:#3b82f6; margin:0;">
+            ℹ Integrity check not applicable (hash-only artifact)
+        </h3>
+    </div>
+
+{% elif status == "VERIFIED" %}
+
+    <div class="card" style="border:1px solid #22c55e;">
+        <h3 style="color:#22c55e; margin:0;">
+            ✔ File Verified (No Tampering)
+        </h3>
+    </div>
+
+{% else %}
+
+    <div class="card" style="border:1px solid #ef4444;">
+        <h3 style="color:#ef4444; margin:0;">
+            ⚠ File Tampered!
+        </h3>
+    </div>
+
+{% endif %}
+
+<br>
+
+<a class="btn" href="/cases/">⬅ Back to Cases</a>
+
+</div>
+
+{% endblock %}

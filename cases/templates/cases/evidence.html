@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h2>📁 Evidence Guidance for {{ case.case_name }}</h2>
+
+<ul style="list-style:none; padding:0;">
+
+{% for guide in guides %}
+    <li class="card">
+        <strong>{{ guide.title }}</strong><br>
+        <span style="color:#555;">{{ guide.description }}</span>
+    </li>
+{% endfor %}
+
+</ul>
+
+<a class="btn" href="/cases/">⬅ Back to Cases</a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+
+<h2>📝 Create Investigation Case</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Case Name</label><br>
+<input type="text" name="case_name" class="input"><br><br>
+
+<label>Description</label><br>
+<textarea name="description" class="input"></textarea><br><br>
+
+<label>Incident Type</label><br>
+<select name="incident_type" class="input">
+
+{% for type in incident_types %}
+<option value="{{ type.id }}">{{ type.name }}</option>
+{% endfor %}
+
+</select><br><br>
+
+<button class="btn btn-green" type="submit">Create Case</button>
+
+</form>
+
+</div>
+
+{% endblock %}
